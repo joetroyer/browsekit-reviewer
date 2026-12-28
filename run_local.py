@@ -4,8 +4,8 @@ Tested with joetroyer/browsekit-reviewer at 5ad0a588484b7b886b7e14fadc840b520696
 Put this file next to bench.py in a checkout with its Python and npm requirements
 installed and Chrome available. Use a dedicated temporary directory for browser data.
 Example (from the checkout, with the model already available):
-    python3 run_local.py --port 18888 --model Qwen3.8-Flash-Next mcp screen --seed 911 --pairs 5 > paired.jsonl
-    python3 report.py paired.jsonl
+    .venv/bin/python run_local.py --port 18888 --model Qwen3.8-Flash-Next mcp screen --seed 911 --pairs 5 > paired.jsonl
+    .venv/bin/python report.py paired.jsonl
 Use just mcp for a text-only endpoint. Keep each model's output in its own file.
 """
 import argparse
@@ -14,7 +14,6 @@ import sys
 import time
 import urllib.request as http
 
-import bench
 
 
 def main():
@@ -24,6 +23,13 @@ def main():
     cfg, rest = p.parse_known_args()
     if not 1 <= cfg.port <= 65535 or not cfg.model.strip():
         p.error("Supply a local port and model ID")
+    try:
+        import bench
+    except ModuleNotFoundError as exc:
+        if exc.name != "playwright":
+            raise
+        p.exit(2, "Playwright is missing from this Python environment. Install requirements.txt "
+                  "with .venv/bin/python -m pip and run .venv/bin/python run_local.py.\n")
     target = f"http://127.0.0.1:{cfg.port}/v1/chat/completions"
     original = http.urlopen
 

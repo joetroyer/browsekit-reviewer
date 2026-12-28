@@ -45,11 +45,20 @@ MCP saved **0.49 s per job at the median** on this four-Spark deployment. The fi
 
 These figures come from the contributor’s December 27, 2026 report. The contributor reports regrading 100 model trials and two scripted controls. The raw JSONL for this replication is pending in this repository. The earlier five-pair Qwen run above has its own public records. For the next comparison, run all seven workflows on identical fresh seeds and report unaided completions, controller corrections, false completions, and total seconds per verified result. [Payout harness used for the replication](https://github.com/joetroyer/browsekit-reviewer/blob/5ad0a588484b7b886b7e14fadc840b520696e460/bench.py)
 
-To repeat the paired payout test with your own local server, install the dependencies in [Try it yourself](#try-it-yourself), set `PORT` and `MODEL` to its loopback port and served model ID, then run the commands below from this checkout. Use only `mcp` for a text-only deployment. The adapter logs warm-up to stderr so the output file contains only scored attempts. Use a separate output file for each deployment. [Contributor’s local adapter](run_local.py)
+To repeat this test from a fresh checkout, install Chrome, Python 3.12 and Node 20+ with npm. Start your local OpenAI-compatible server. In the checkout directory run:
 
 ```sh
-python3 run_local.py --port "$PORT" --model "$MODEL" mcp screen --seed 911 --pairs 5 > paired.jsonl
-python3 report.py paired.jsonl
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+npm ci --ignore-scripts
+```
+
+Set the port and model ID below to those of your own server. The example uses the Qwen deployment. Use only `mcp` for a text-only deployment. Start with one pair to check the setup, then use `--pairs 5` and a new output filename for the five-pair comparison. Warm-up goes to stderr and each scored attempt goes to the JSONL file. [Contributor’s local adapter](run_local.py)
+
+```sh
+PORT=18888
+MODEL=Qwen3.8-Flash-Next
+.venv/bin/python run_local.py --port "$PORT" --model "$MODEL" mcp screen --seed 911 --pairs 1 > paired.jsonl && .venv/bin/python report.py paired.jsonl
 ```
 
 ### Where Qwen struggled
