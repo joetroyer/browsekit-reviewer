@@ -43,7 +43,9 @@ All deployments used seeds 911–915. Job medians include early failures. Turbo 
 
 MCP saved **0.49 s per job at the median** on this four-Spark deployment. The first five seeds are included in the 20. The controller waited for each page and removed overlapping rows, and the model received explicit action instructions. Model comparisons include differences in hardware, runtime, and quantization.
 
-These figures come from the contributor’s December 27, 2026 report. The contributor reports regrading 100 model trials and two scripted controls. The raw JSONL for this replication is pending in this repository. The earlier five-pair Qwen run above has its own public records. For the next comparison, run all seven workflows on identical fresh seeds and report unaided completions, controller corrections, false completions, and total seconds per verified result. [Payout harness used for the replication](https://github.com/joetroyer/browsekit-reviewer/blob/5ad0a588484b7b886b7e14fadc840b520696e460/bench.py)
+The contributor supplied 100 model trials and two scripted controls. We independently regraded all 102 against the seed-generated ledger and reproduced every recorded outcome. Run `python3 check_replication.py` to repeat the audit and recount the 20 DeepSeek pairs. The paired comparison uses batches `paired` and `paired15`; 35 additional DeepSeek repeats are included in the file. [Raw replication records](evidence/BrowseKit-results.jsonl) · [Audit script](check_replication.py)
+
+For the next comparison, run all seven workflows on identical fresh seeds and report unaided completions, controller corrections, false completions, and total seconds per verified result. [Payout harness used for the replication](https://github.com/joetroyer/browsekit-reviewer/blob/5ad0a588484b7b886b7e14fadc840b520696e460/bench.py)
 
 To repeat this test from a fresh checkout, install Chrome, Python 3.12 and Node 20+ with npm. Start your local OpenAI-compatible server. In the checkout directory run:
 
