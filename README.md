@@ -19,6 +19,16 @@ Job medians cover the same seeds where both models finished correctly. The large
 
 For unfamiliar public websites, a separate test asks whether a reader can find and substantiate an answer. The last fully graded Qwen reader in this report scored **93/100, 94/100, and 89/100**. The hosted comparison above covers the synthetic workflows only. [Benchmark details](REPORT.md)
 
+## What did Qwen score without each change?
+
+| Use case | Baseline | With the change | How to interpret the comparison |
+|---|---|---|---|
+| Seven known browser workflows | Qwen without completion checks: **90/140 (64.3%)** | Qwen with completion checks: **140/140 (100%)**, median **1.427 s/job** | Same workflow families, different seeds. On the guarded run, 93 jobs finished unaided and 47 needed a correction. |
+| Public-site navigation | Qwen alone: **33/50**, median **3.44 s/job** | Jev + Qwen: **34/50**, median **2.81 s/job** | Same 50 assignments. The hybrid gained three and lost two. Total seconds per verified pass, including failures, fell from **6.26 to 5.06**. |
+| Desktop browser interaction | Native DeskDive + Qwen: **7/14**, median **13.1 s/job** | DeskDive + Qwen choosing from observed browser controls: **12/14**, median **3.1 s/job** | Same original and changed fixtures. The adapter changed observation, action selection, and pacing together. |
+
+The 90/140 baseline already gave Qwen a browser controller. Native DeskDive is the closest measured comparison here for how Qwen handled these desktop tasks without our shared-control adapter. A standalone OpenAI Skydive score on the same fixtures is still unknown.
+
 ## Try it yourself
 
 Read the [benchmark report](REPORT.md). Clone this repository or use Code → Download ZIP, then open a terminal in its directory. The first two checks run on a separate computer. The last two require the indicated local services.
