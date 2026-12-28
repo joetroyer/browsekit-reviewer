@@ -1,4 +1,23 @@
-# Test BrowseKit
+# BrowseKit browser benchmark
+
+**Original head-to-head: local Qwen completed 90/140 jobs (64.3%). Hosted TypeSafe Jev completed 116/140 (82.9%).** Both chose actions on the same seven synthetic browser workflows, with 20 trials per workflow. Jev finished 26 more jobs, an 18.6 percentage-point lead.
+
+| Verified workflow | Local Qwen3.8 | Hosted TypeSafe Jev 1.14.0 |
+|---|---:|---:|
+| Reconcile a payout ledger | 20/20 | 20/20 |
+| Run a backtest and restore settings | 0/20 | 20/20 |
+| Read a dashboard | 20/20 | 16/20 |
+| Export trades | 10/20 | 20/20 |
+| Compare coupons | 0/20 | 0/20 |
+| Recover a session | 20/20 | 20/20 |
+| Enter text in the intended window | 20/20 | 20/20 |
+| **Total** | **90/140** | **116/140** |
+
+**When would you use it?** Suppose you need a trade CSV. A model can click Export and say it finished. BrowseKit can check that the file exists and contains the expected rows. In the original comparison, Qwen completed 10 of 20 exports and Jev completed all 20. In a separate follow-up on fresh seeds across the same seven workflows, **Qwen with completion checks reached 140/140**. It finished 93 jobs without corrective intervention, and the controller corrected 47. That follow-up measures the whole system. A matched Jev run with the same completion checks is unmeasured.
+
+For unfamiliar public websites, a separate test asks whether a reader can find and substantiate an answer. The last fully graded Qwen reader in this report scored **93/100, 94/100, and 89/100**. The hosted comparison above covers the synthetic workflows only. [Benchmark details](REPORT.md)
+
+## Try it yourself
 
 Read the [benchmark report](REPORT.md). Clone this repository or use Code → Download ZIP, then open a terminal in its directory. The first two checks run on a separate computer. The last two require the indicated local services.
 
