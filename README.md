@@ -1,4 +1,12 @@
-# BrowseKit browser benchmark
+# BrowseKit · Can you trust the browser agent’s “done”?
+
+If you reconcile payouts, a spreadsheet full of yesterday’s balances can look just as complete as one filled with today’s. If you ask for a trade export, a click on **Download** looks successful even when no CSV arrives. Someone still has to check the work before using it.
+
+**BrowseKit puts that check inside the workflow.** For an export, success means the file exists and its rows match the requested trades. For a public research question, the answer has to come with a passage or screenshot that supports the subject, value, and conditions. That gives the person receiving the work something they can inspect.
+
+We saw the difference on seven known workflows. Local Qwen originally finished **90 of 140** jobs. On fresh seeds, Qwen with completion checks finished **140 of 140**; the controller corrected 47 jobs along the way. Unfamiliar websites are harder: the latest reader verified **258 of 300** answers and fell short of the per-set target. This repository shows both results, the failures behind them, and how to reproduce the scoring.
+
+[See the original Qwen test](#the-original-qwen-test-with-and-without-playwright-mcp) · [See the blind results](#how-well-does-it-transfer-to-unfamiliar-websites) · [Run the tests](#try-it-yourself)
 
 ## Why we built BrowseKit
 
@@ -40,8 +48,6 @@ Job medians cover the same seeds where both models finished correctly. The large
 
 **When would you use it?** Suppose you need a trade CSV. A model can click Export and say it finished. BrowseKit can check that the file exists and contains the expected rows. In the original comparison, Qwen completed 10 of 20 exports and Jev completed all 20. In a separate follow-up on fresh seeds across the same seven workflows, **Qwen with completion checks reached 140/140 at a median of 1.427 seconds per job**. It finished 93 jobs without corrective intervention, and the controller corrected 47. That follow-up measures the whole system. A matched Jev run with the same completion checks is unmeasured.
 
-For unfamiliar public websites, a separate test asks whether a reader can find and substantiate an answer. Reader 14 scored **93/100, 94/100, and 89/100**. Frozen Reader 15 scored **89/100, 85/100, and 84/100** on three different fresh sets (258/300). Its terminal screenshot fallback added zero verified answers and zero new unsupported claims across those 300 assignments. On those same recorded browser routes, disabling the fallback leaves the scores at **89, 85, and 84**. The hosted comparison above covers the synthetic workflows only. [Benchmark details](REPORT.md)
-
 ## What did Qwen score without each change?
 
 | Use case | Baseline | With the change | How to interpret the comparison |
@@ -51,6 +57,33 @@ For unfamiliar public websites, a separate test asks whether a reader can find a
 | Desktop browser interaction | Native DeskDive + Qwen: **7/14**, median **13.1 s/job** | DeskDive + Qwen choosing from observed browser controls: **12/14**, median **3.1 s/job** | Same original and changed fixtures. The adapter changed observation, action selection, and pacing together. |
 
 The 90/140 baseline already gave Qwen a browser controller. Native DeskDive is the closest measured comparison here for how Qwen handled these desktop tasks without our shared-control adapter. A standalone OpenAI Skydive score on the same fixtures is still unknown.
+
+## Where speed came from
+
+On five paired synthetic payout seeds, Qwen used the same action-only prompt with five browser interfaces. Each completed **5/5** jobs. Stagehand’s local browser had the lowest median time (1.26 s), followed by indexed Playwright (1.45 s), Chrome DevTools MCP (2.67 s), screenshot observation (3.68 s), and Playwright MCP (4.29 s). This later experiment moved row extraction into code. The earlier five-ledger test above asked Qwen to transcribe the rows itself.
+
+On 14 synthetic browser tasks with the same Qwen choices and visible controls, direct Playwright verified **13/14 at 2.38 s** median, Vercel agent-browser **13/14 at 2.57 s**, and DeskDive **12/14 at 3.43 s**. In a separate test, Pi and DeepSeek Harness each completed **7/7** known jobs by invoking the same MCP workflow. Their cold medians were 9.74 s and 9.90 s, including setup and delivery of the answer.
+
+On the 50 public navigation assignments, Jev alone was fastest at **2.43 s** median but finished **29/50**, compared with **33/50** for Qwen and **34/50** for the hybrid. For a user waiting for a usable result, total seconds spent divided by verified completions is a practical measure: **5.30 s for Jev, 6.26 s for Qwen, and 5.06 s for the hybrid**, including time spent on failed runs.
+
+## How well does it transfer to unfamiliar websites?
+
+Each frozen reader received a starting URL and a question on 300 fresh public sites. Each set contained 50 direct and 50 linked tasks across ten sectors. A point required a locked answer-key match and an independent masked review of the evidence. Every first attempt counted, including stops. Release required **at least 91/100 on each set**.
+
+| Frozen reader | First set | Second set | Third set | Total |
+|---|---:|---:|---:|---:|
+| Reader 14 (sets 40–42) | 93 | 94 | 89 | 276/300 |
+| Reader 15 (sets 43–45) | 89 | 85 | 84 | 258/300 |
+
+Reader 15 added a fallback for a page that had stopped at an overlay even though the answer remained visible. In development, it recovered three independently supported answers on 22 sites selected for prior overlay stops, including the musician credited on a Paris exhibition. It changed zero outcomes on 30 ordinary controls. Across the 300 fresh release assignments it contributed **zero verified gains, zero verified losses, and zero new unsupported claims**. Removing the fallback from those same recorded routes leaves scores of **89, 85, and 84**. The two reader generations faced different sites, so their 18-answer aggregate difference cannot be attributed to the fallback.
+
+Of the 42 release misses, **28 were linked tasks**, and in nine cases the reader saw a link to the reference page but never reached it. That is where faster clicking alone would have left the user waiting for the wrong result. [Reader 14 score data](reader14-scores.json) · [Reader 15 score data](reader15-scores.json)
+
+## Where Skydive and newer browser agents fit
+
+OpenAI reports that Skydive completed OSWorld 2.1 desktop tasks in roughly two minutes versus eleven minutes with its previous computer-use setup, at similar accuracy. Approximate Labs, a separate open-source project, reports about 112 ms per action step for OpenSkydive and 24/60 on its own live OSWorld holdout. These are publisher measurements on different tasks. Neither has a measured score on our matched workflow suite. [OpenAI Skydive evaluation](https://openai.com/index/meet-skydive/) · [Approximate Labs results](https://github.com/approximatelabs/OpenSkydive#readme)
+
+The Browser Use result above used local Qwen. Browser Use also offers BU 4.0 and BU Ultrafast; it reports a 22-second median for completed Ultrafast customer runs. A useful next comparison would give those agents and the Jev–Qwen hybrid identical browser assignments and time limits, then count verified completions, incorrect finishes, seconds, and cost per verified result. Desktop tasks involving drags and window switching are the strongest place to test Skydive. [Browser Use models](https://docs.browser-use.com/open-source/models) · [Ultrafast timing methodology](https://browser-use.com/posts/bu-ultrafast-is-live)
 
 ## Try it yourself
 
@@ -97,7 +130,7 @@ Both methods receive the same five ledgers. Compare **Exact runs** first, follow
 
 ## 4. Give frozen Reader 15 a new public question
 
-This test requires access to the configured BrowseKit checkout, its Chromium runtime, Tesseract on PATH, and the local Qwen service. The kit includes the launcher. The model and research checkout live on the project host. Run from this repository on that host. The current benchmark uses the same model endpoint; wait for the three blind runs and their grading to finish before adding load.
+This test requires access to the configured BrowseKit checkout, its Chromium runtime, Tesseract on PATH, and the local Qwen service. The kit includes the launcher. The model and research checkout live on the project host. Run from this repository on that host.
 
 ```sh
 checkout=/path/to/browser-use-tests
@@ -107,4 +140,4 @@ BROWSEKIT_HOSTS=example.org "$checkout/.models/browsekit/bin/python" try_reader1
 
 A claim includes the source URL, answer, quote, and context. If a pixel witness was used, the launcher saves it at the specified unused filename. A stop returns its status and reason when available. To test transfer, choose a different public site and set BROWSEKIT_HOSTS to its exact starting hostname. Keep the expected answer outside the prompt. Write down your question and expected source before the run. Give one point only if the answer matches and the returned evidence establishes the right subject and conditions. Count a stop as zero; keep each first attempt. The example.org question is a smoke test. The previously published 300-site evaluation is the stronger reliability measurement.
 
-For the original Reader 14 audit from the configured checkout, run `.models/browsekit/bin/python -B -m real20.tide_verdict fourteenth` from its root. Reader 15's per-set summaries will be under `results/real20/tide/fifteenth/set{1,2,3}/summary.json` after grading.
+For the original Reader 14 audit from the configured checkout, run `.models/browsekit/bin/python -B -m real20.tide_verdict fourteenth` from its root. Reader 15's finalized per-set summaries are under `results/real20/tide/fifteenth/set{1,2,3}/summary.json`.
