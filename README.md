@@ -23,6 +23,28 @@ Same local Qwen3.8-Flash-Next, same five synthetic ledgers, alternating order. B
 
 MCP saved 230 ms per job at the median and used about 23% fewer tokens. Both methods returned every row correctly. Five pairs establish feasibility; the sample and browser startup differences leave the speed advantage uncertain. Reproduce this table with `python3 report.py evidence/qwen-payout-pairs.jsonl`. [Paired run records](evidence/qwen-payout-pairs.jsonl)
 
+### Four local deployments on the payout ledger
+
+On seed 915, Qwen Flash Next chose **Refresh, Next, and Done** correctly. It returned an empty list for the second page and left two accounts out. The independent row check caught the false completion. DeepSeek V4.1 Flash on four Sparks returned every row on that ledger and on the other 19 paired seeds. That makes it the first candidate for a broader workflow test.
+
+| Deployment | Playwright MCP snapshot · exact / median job | Chrome screenshot · exact / median job |
+|---|---:|---:|
+| DeepSeek V4.1 Flash 1214 · four GB10s | 5/5 · 2.82 s | 5/5 · 3.57 s |
+| Qwen3.8 Flash Next FP4 · one GB10 | 4/5 · 4.25 s | Untested |
+| Qwen3.8 Turbo Q6 · one GB10 | 4/5 · 16.45 s | 2/5 · 7.99 s |
+| Muse Glimmer 1.5 30B Q4 · one GB10 | 0/5 · 13.70 s | 0/5 · 14.65 s |
+
+All deployments used seeds 911–915. Job medians include early failures. Turbo copied stale rows during refresh. Including time spent on failures, it took 18.21 s per verified MCP result and 30.15 s per verified screenshot result. Glimmer failed first-decision JSON parsing in all ten attempts under the stock 180-token cap. Its ledger-reading accuracy remains unknown.
+
+| DeepSeek on seeds 911–930 | Exact ledgers | Correct actions | Job median / p95 | Median decision | Reported tokens |
+|---|---:|---:|---:|---:|---:|
+| Playwright MCP snapshot | 20/20 | 60/60 | 2.88 / 3.15 s | 595 ms | 28,018 |
+| Chrome screenshot | 20/20 | 60/60 | 3.37 / 3.82 s | 793 ms | 27,332 |
+
+MCP saved **0.49 s per job at the median** on this four-Spark deployment. The first five seeds are included in the 20. The controller waited for each page and removed overlapping rows, and the model received explicit action instructions. Model comparisons include differences in hardware, runtime, and quantization.
+
+These figures come from the contributor’s December 27, 2026 report. The contributor reports regrading 100 model trials and two scripted controls. The raw JSONL for this replication is pending in this repository. The earlier five-pair Qwen run above has its own public records. For the next comparison, run all seven workflows on identical fresh seeds and report unaided completions, controller corrections, false completions, and total seconds per verified result. [Payout harness used for the replication](https://github.com/joetroyer/browsekit-reviewer/blob/5ad0a588484b7b886b7e14fadc840b520696e460/bench.py)
+
 ### Where Qwen struggled
 
 When the agent had to plan its own steps, recover from changes, and deliver the result, local Qwen with **Browser Use 1.0.12 passed 4/14** (28.6%, median **40.56 s**). **Stagehand 3.7.5 with the same Qwen passed 3/14** (21.4%, median **21.98 s**). The test covered seven workflows on original and changed layouts, with a nine-request budget. Browser Use got both payout reconciliations right but failed both trade exports, both coupon comparisons, and both backtest-and-restore jobs. Each agent also reported success once when the independent checks failed. [Per-task outcomes](evidence/qwen-native-outcomes.json)
