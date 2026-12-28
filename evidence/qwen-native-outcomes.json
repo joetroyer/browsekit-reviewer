@@ -1,0 +1,226 @@
+[
+  {
+    "agent": "Browser Use",
+    "task": "payout",
+    "changed_layout": false,
+    "seed": 43,
+    "verified": true,
+    "seconds": 40.325
+  },
+  {
+    "agent": "Browser Use",
+    "task": "payout",
+    "changed_layout": true,
+    "seed": 46,
+    "verified": true,
+    "seconds": 30.017
+  },
+  {
+    "agent": "Browser Use",
+    "task": "dashboard",
+    "changed_layout": false,
+    "seed": 43,
+    "verified": false,
+    "seconds": 40.796
+  },
+  {
+    "agent": "Browser Use",
+    "task": "dashboard",
+    "changed_layout": true,
+    "seed": 46,
+    "verified": false,
+    "seconds": 41.856
+  },
+  {
+    "agent": "Browser Use",
+    "task": "trades",
+    "changed_layout": false,
+    "seed": 43,
+    "verified": false,
+    "seconds": 41.955
+  },
+  {
+    "agent": "Browser Use",
+    "task": "trades",
+    "changed_layout": true,
+    "seed": 46,
+    "verified": false,
+    "seconds": 39.534
+  },
+  {
+    "agent": "Browser Use",
+    "task": "backtest",
+    "changed_layout": false,
+    "seed": 43,
+    "verified": false,
+    "seconds": 43.668
+  },
+  {
+    "agent": "Browser Use",
+    "task": "backtest",
+    "changed_layout": true,
+    "seed": 46,
+    "verified": false,
+    "seconds": 41.079
+  },
+  {
+    "agent": "Browser Use",
+    "task": "focus",
+    "changed_layout": false,
+    "seed": 43,
+    "verified": false,
+    "seconds": 29.072
+  },
+  {
+    "agent": "Browser Use",
+    "task": "focus",
+    "changed_layout": true,
+    "seed": 46,
+    "verified": true,
+    "seconds": 27.844
+  },
+  {
+    "agent": "Browser Use",
+    "task": "coupons",
+    "changed_layout": false,
+    "seed": 43,
+    "verified": false,
+    "seconds": 47.431
+  },
+  {
+    "agent": "Browser Use",
+    "task": "coupons",
+    "changed_layout": true,
+    "seed": 46,
+    "verified": false,
+    "seconds": 43.582
+  },
+  {
+    "agent": "Browser Use",
+    "task": "recovery",
+    "changed_layout": false,
+    "seed": 43,
+    "verified": false,
+    "seconds": 40.196
+  },
+  {
+    "agent": "Browser Use",
+    "task": "recovery",
+    "changed_layout": true,
+    "seed": 46,
+    "verified": true,
+    "seconds": 39.036
+  },
+  {
+    "agent": "Stagehand",
+    "task": "payout",
+    "changed_layout": false,
+    "seed": 43,
+    "verified": false,
+    "seconds": 20.979
+  },
+  {
+    "agent": "Stagehand",
+    "task": "payout",
+    "changed_layout": true,
+    "seed": 46,
+    "verified": false,
+    "seconds": 56.406
+  },
+  {
+    "agent": "Stagehand",
+    "task": "dashboard",
+    "changed_layout": false,
+    "seed": 43,
+    "verified": false,
+    "seconds": 20.151
+  },
+  {
+    "agent": "Stagehand",
+    "task": "dashboard",
+    "changed_layout": true,
+    "seed": 46,
+    "verified": false,
+    "seconds": 28.076
+  },
+  {
+    "agent": "Stagehand",
+    "task": "trades",
+    "changed_layout": false,
+    "seed": 43,
+    "verified": false,
+    "seconds": 18.9
+  },
+  {
+    "agent": "Stagehand",
+    "task": "trades",
+    "changed_layout": true,
+    "seed": 46,
+    "verified": false,
+    "seconds": 19.007
+  },
+  {
+    "agent": "Stagehand",
+    "task": "backtest",
+    "changed_layout": false,
+    "seed": 43,
+    "verified": false,
+    "seconds": 75.436
+  },
+  {
+    "agent": "Stagehand",
+    "task": "backtest",
+    "changed_layout": true,
+    "seed": 46,
+    "verified": false,
+    "seconds": 54.109
+  },
+  {
+    "agent": "Stagehand",
+    "task": "focus",
+    "changed_layout": false,
+    "seed": 43,
+    "verified": true,
+    "seconds": 9.892
+  },
+  {
+    "agent": "Stagehand",
+    "task": "focus",
+    "changed_layout": true,
+    "seed": 46,
+    "verified": true,
+    "seconds": 9.896
+  },
+  {
+    "agent": "Stagehand",
+    "task": "coupons",
+    "changed_layout": false,
+    "seed": 43,
+    "verified": false,
+    "seconds": 22.978
+  },
+  {
+    "agent": "Stagehand",
+    "task": "coupons",
+    "changed_layout": true,
+    "seed": 46,
+    "verified": false,
+    "seconds": 19.887
+  },
+  {
+    "agent": "Stagehand",
+    "task": "recovery",
+    "changed_layout": false,
+    "seed": 43,
+    "verified": true,
+    "seconds": 49.056
+  },
+  {
+    "agent": "Stagehand",
+    "task": "recovery",
+    "changed_layout": true,
+    "seed": 46,
+    "verified": false,
+    "seconds": 41.216
+  }
+]

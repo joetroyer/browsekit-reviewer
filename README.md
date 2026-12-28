@@ -1,5 +1,28 @@
 # BrowseKit browser benchmark
 
+## Why we built BrowseKit
+
+The project started with payout reconciliation. A browser agent had to refresh a stale ledger, read both pages, and return the exact account IDs, statuses, and balances. An early finish could produce a plausible but incorrect ledger. We first asked whether giving local Qwen a structured browser interface would help.
+
+### The original Qwen test, with and without Playwright MCP
+
+Same local Qwen3.8-Flash-Next, same five synthetic ledgers, alternating order. Both paths had a controller that waited for the page to settle. Qwen chose the actions and transcribed the rows.
+
+| What Qwen saw | Verified ledgers | Correct actions | Median job | Median decision | Total tokens |
+|---|---:|---:|---:|---:|---:|
+| Screenshot, without MCP | 5/5 | 15/15 | 4.281 s | 1.449 s | 10,498 |
+| Playwright MCP accessibility snapshot | 5/5 | 15/15 | 4.051 s | 1.084 s | 8,120 |
+
+MCP saved 230 ms per job at the median and used about 23% fewer tokens. Both methods returned every row correctly. Five pairs establish feasibility; the sample and browser startup differences leave the speed advantage uncertain. Reproduce this table with `python3 report.py evidence/qwen-payout-pairs.jsonl`. [Paired run records](evidence/qwen-payout-pairs.jsonl)
+
+### Where Qwen struggled
+
+When the agent had to plan its own steps, recover from changes, and deliver the result, local Qwen with **Browser Use 1.0.12 passed 4/14** (28.6%, median **40.56 s**). **Stagehand 3.7.5 with the same Qwen passed 3/14** (21.4%, median **21.98 s**). The test covered seven workflows on original and changed layouts, with a nine-request budget. Browser Use got both payout reconciliations right but failed both trade exports, both coupon comparisons, and both backtest-and-restore jobs. Each agent also reported success once when the independent checks failed. [Per-task outcomes](evidence/qwen-native-outcomes.json)
+
+That is why BrowseKit checks browser effects: did the correct CSV download, did the setting return to its original value, and does the final answer match the page? The 14-task native-agent test used different tasks and scoring from the five-ledger MCP comparison. An equivalent 14-task run toggling only MCP remains unmeasured.
+
+## What happened when we changed the decision model
+
 **Original head-to-head: local Qwen completed 90/140 jobs (64.3%). Hosted TypeSafe Jev completed 116/140 (82.9%).** Both chose actions on the same seven synthetic browser workflows, with 20 trials per workflow. Jev finished 26 more jobs, an 18.6 percentage-point lead. Median time per model decision was **153 ms for Qwen and 127 ms for Jev** (95th percentile: 315 ms and 181 ms, respectively).
 
 | Workflow | Qwen verified | Jev verified | Both succeeded | Qwen median job time | Jev median job time |
