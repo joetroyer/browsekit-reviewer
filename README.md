@@ -17,7 +17,7 @@ Job medians cover the same seeds where both models finished correctly. The large
 
 **When would you use it?** Suppose you need a trade CSV. A model can click Export and say it finished. BrowseKit can check that the file exists and contains the expected rows. In the original comparison, Qwen completed 10 of 20 exports and Jev completed all 20. In a separate follow-up on fresh seeds across the same seven workflows, **Qwen with completion checks reached 140/140 at a median of 1.427 seconds per job**. It finished 93 jobs without corrective intervention, and the controller corrected 47. That follow-up measures the whole system. A matched Jev run with the same completion checks is unmeasured.
 
-For unfamiliar public websites, a separate test asks whether a reader can find and substantiate an answer. The last fully graded Qwen reader in this report scored **93/100, 94/100, and 89/100**. The hosted comparison above covers the synthetic workflows only. [Benchmark details](REPORT.md)
+For unfamiliar public websites, a separate test asks whether a reader can find and substantiate an answer. Reader 14 scored **93/100, 94/100, and 89/100**. Frozen Reader 15 scored **89/100, 85/100, and 84/100** on three different fresh sets (258/300). Its terminal screenshot fallback added zero verified answers and zero new unsupported claims across those 300 assignments. On those same recorded browser routes, disabling the fallback leaves the scores at **89, 85, and 84**. The hosted comparison above covers the synthetic workflows only. [Benchmark details](REPORT.md)
 
 ## What did Qwen score without each change?
 
@@ -38,12 +38,13 @@ Read the [benchmark report](REPORT.md). Clone this repository or use Code → Do
 Requires Python 3 only. Run each command from this directory.
 
 ```sh
-python3 check_scores.py
+python3 check_scores.py 14
+python3 check_scores.py 15
 python3 replay.py control.jsonl floor 41
 python3 replay.py control.jsonl unsafe 41
 ```
 
-The recount should print **93, 94, 89**. It recomputes totals from 300 exported task-level grades. The per-task evidence decisions came from the original reviewers. For the two replays, look at the last line. The settled reader returns **Exact rows True**. The early reader returns **Exact rows False**, with the missing or unexpected rows printed above. Each replay regrades saved rows against the seed's expected ledger.
+The recounts should print **93, 94, 89** and **89, 85, 84** from 300 exported task-level grades per reader. The per-task evidence decisions came from the original reviewers. For the two replays, look at the last line. The settled reader returns **Exact rows True**. The early reader returns **Exact rows False**, with the missing or unexpected rows printed above. Each replay regrades saved rows against the seed's expected ledger.
 
 ## 2. Run a fresh browser test on your own Mac
 

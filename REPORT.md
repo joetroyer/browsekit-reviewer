@@ -1,6 +1,6 @@
 # BrowseKit benchmark results
 
-The last fully graded public-site evaluation at this report snapshot scored **93/100, 94/100, and 89/100**. The target is 91 on each of three independently enrolled sets. The third set missed by two answers. Reproduce these totals with `python3 check_scores.py`.
+The Reader 14 public-site evaluation scored **93/100, 94/100, and 89/100**. The target is 91 on each of three independently enrolled sets. The third set missed by two answers. Reproduce these totals with `python3 check_scores.py`.
 
 | Test | Result |
 |---|---|
@@ -16,4 +16,4 @@ Each public-site set contains 50 direct and 50 linked tasks across ten sectors. 
 
 Reader 15 gained three verified answers on 22 development sites selected for earlier overlay stops. It read only visible screenshot evidence and corroborated the answer with OCR. The gains were the musician Acid Arab, a ten-seat hamburger stand, and an extra Wednesday opening on 6 January. The 30 ordinary controls showed zero change. Across all 52 development comparisons there were zero losses, new unsupported claims, or new stops.
 
-As of the December 27, 2026 evening run, Reader 15 qualified for fresh blind sets 43–45. Its verified release scores were pending. The included 300-row export covers Reader 14. [Run the tests](README.md).
+Reader 15 completed 300 fresh blind assignments once. Sets 43, 44, and 45 scored **89, 85, and 84** after independent masked review, respectively 2, 6, and 7 below the 91-point target. The screenshot fallback produced zero verified gains or new unsupported claims in the release. Holding the observed browser path fixed, disabling the terminal fallback gives identical scores on all three sets. An independent audit checked enrollment, reader fingerprints, raw records, evidence packets, review hashes, and per-set totals. Recount the latest export with `python3 check_scores.py 15`. [Run the tests](README.md).
