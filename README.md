@@ -45,6 +45,13 @@ MCP saved **0.49 s per job at the median** on this four-Spark deployment. The fi
 
 These figures come from the contributor’s December 27, 2026 report. The contributor reports regrading 100 model trials and two scripted controls. The raw JSONL for this replication is pending in this repository. The earlier five-pair Qwen run above has its own public records. For the next comparison, run all seven workflows on identical fresh seeds and report unaided completions, controller corrections, false completions, and total seconds per verified result. [Payout harness used for the replication](https://github.com/joetroyer/browsekit-reviewer/blob/5ad0a588484b7b886b7e14fadc840b520696e460/bench.py)
 
+To repeat the paired payout test with your own local server, install the dependencies in [Try it yourself](#try-it-yourself), set `PORT` and `MODEL` to its loopback port and served model ID, then run the commands below from this checkout. Use only `mcp` for a text-only deployment. The adapter logs warm-up to stderr so the output file contains only scored attempts. Use a separate output file for each deployment. [Contributor’s local adapter](run_local.py)
+
+```sh
+python3 run_local.py --port "$PORT" --model "$MODEL" mcp screen --seed 911 --pairs 5 > paired.jsonl
+python3 report.py paired.jsonl
+```
+
 ### Where Qwen struggled
 
 When the agent had to plan its own steps, recover from changes, and deliver the result, local Qwen with **Browser Use 1.0.12 passed 4/14** (28.6%, median **40.56 s**). **Stagehand 3.7.5 with the same Qwen passed 3/14** (21.4%, median **21.98 s**). The test covered seven workflows on original and changed layouts, with a nine-request budget. Browser Use got both payout reconciliations right but failed both trade exports, both coupon comparisons, and both backtest-and-restore jobs. Each agent also reported success once when the independent checks failed. [Per-task outcomes](evidence/qwen-native-outcomes.json)
