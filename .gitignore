@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+node_modules/
+traces/
+fresh.jsonl
+qwen-paired.jsonl
+evidence.png

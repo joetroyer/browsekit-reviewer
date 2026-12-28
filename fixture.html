@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>Synthetic payout ledger</title>
+<style>
+body{font:22px system-ui;margin:35px;color:#102840}table{border-collapse:collapse;width:680px}
+td,th{text-align:left;padding:14px;border-bottom:1px solid #abc}
+th{background:#e9f1fa}button{font:inherit;padding:10px 30px;margin:20px 15px 0 0}
+</style>
+<h2>Synthetic payouts</h2><p role="status"></p>
+<table><thead><tr><th>Account ID</th><th>Status</th><th>Amount (cents)</th></tr></thead><tbody></tbody></table>
+<button id="refresh">Refresh</button><button id="next" disabled>Next</button>
+<script>
+const seed=Number(location.search.slice(1)), body=document.querySelector("tbody"),
+ statusLine=document.querySelector("p"), refresh=document.querySelector("#refresh"), next=document.querySelector("#next");
+const ledger=[["01004","Held",70000],["10004","Paid",9901+seed],["00104","Pending",8420],
+ ["90001","Pending",51000],["00017","Paid",120050+seed]];
+for(let i=0;i<seed%5;i++) ledger.push(ledger.shift());
+function draw(rows,label){
+ body.replaceChildren();
+ for(const row of rows){const tr=body.insertRow();for(const cell of row) tr.insertCell().textContent=cell}
+ statusLine.textContent=label;
+}
+draw(ledger.slice(0,3).reverse().map(([id,s,n])=>[id,s,n-500]),"Previous batch");
+refresh.onclick=()=>{
+ refresh.disabled=true;
+ statusLine.textContent="Refreshing";
+ setTimeout(()=>{draw(ledger.slice(0,3),"Current page 1 of 2");next.disabled=false},200+seed%5*40)
+};
+next.onclick=()=>{
+ next.disabled=true;
+ statusLine.textContent="Loading";
+ setTimeout(()=>draw(ledger.slice(2).reverse(),"Current page 2 of 2"),130+seed%5*20)
+};
+</script>
