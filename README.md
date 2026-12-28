@@ -8,6 +8,21 @@ We saw the difference on seven known workflows. Local Qwen originally finished *
 
 [See the original Qwen test](#the-original-qwen-test-with-and-without-playwright-mcp) · [See the blind results](#how-well-does-it-transfer-to-unfamiliar-websites) · [Run the tests](#try-it-yourself)
 
+## Run the expanded workflow suite locally
+
+[Download the expanded workflow kit (ZIP)](https://raw.githubusercontent.com/joetroyer/browsekit-reviewer/main/kits/BrowseKit-workflow-kit.zip). Extract it and open a terminal in the extracted directory. The included README has the Python 3.12, Chrome and local model setup for Windows, Linux and macOS.
+
+The default batch runs **120 jobs** across six workflows: payout reconciliation, backtest settings restoration, dashboard reading, trade CSV export, coupon comparison and session recovery. On a Mac, the optional native window-focus task brings the batch to 140 jobs. These jobs use indexed action choices and completion checks. The payout MCP/screenshot comparison has its own runner and scores.
+
+With the included requirements installed and the Python environment active, substitute your local endpoint port and exact deployed model ID. Run one seed to check setup, then run the comparison:
+
+```sh
+python run_local_workflows.py --port 18888 --model YOUR_MODEL_ID --seed 276000 --pairs 1 --output smoke.jsonl
+python run_local_workflows.py --port 18888 --model YOUR_MODEL_ID --seed 276001 --pairs 20 --output results.jsonl
+```
+
+For a hardware comparison, use the same seeds and workflows on both systems. Return the entire `results.jsonl` including failures, with the model ID, quantization, GPU count, inference runtime and version. The per-attempt records include elapsed time, controller corrections and the observed result.
+
 ## Why we built BrowseKit
 
 The project started with payout reconciliation. A browser agent had to refresh a stale ledger, read both pages, and return the exact account IDs, statuses, and balances. An early finish could produce a plausible but incorrect ledger. We first asked whether giving local Qwen a structured browser interface would help.
@@ -45,7 +60,7 @@ MCP saved **0.49 s per job at the median** on this four-Spark deployment. The fi
 
 The contributor supplied 100 model trials and two scripted controls. We independently regraded all 102 against the seed-generated ledger and reproduced every recorded outcome. Run `python3 check_replication.py` to repeat the audit and recount the 20 DeepSeek pairs. The paired comparison uses batches `paired` and `paired15`; 35 additional DeepSeek repeats are included in the file. [Raw replication records](evidence/BrowseKit-results.jsonl) · [Audit script](check_replication.py)
 
-For the next comparison, run all seven workflows on identical fresh seeds and report unaided completions, controller corrections, false completions, and total seconds per verified result. [Payout harness used for the replication](https://github.com/joetroyer/browsekit-reviewer/blob/5ad0a588484b7b886b7e14fadc840b520696e460/bench.py)
+For the next comparison, use the expanded kit above on identical fresh seeds and report unaided completions, controller corrections, false completions, and total seconds per verified result. [Payout harness used for the replication](https://github.com/joetroyer/browsekit-reviewer/blob/5ad0a588484b7b886b7e14fadc840b520696e460/bench.py)
 
 To repeat this test from a fresh checkout, install Chrome, Python 3.12 and Node 20+ with npm. Start your local OpenAI-compatible server. In the checkout directory run:
 
